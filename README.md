@@ -2,7 +2,7 @@
 
 Personal portfolio of **Charmi Jain**, digital marketing strategist and brand communicator (PG, Digital Media & Marketing Communication, NMIMS Mumbai).
 
-**Live site:** https://&lt;username&gt;.github.io/&lt;repo&gt;/ *(update after the first deploy)*
+**Live site:** https://charmijain14.github.io/portfolio/
 
 ## Built with
 Vite · vanilla JavaScript · GSAP (ScrollTrigger, SplitText) · Motion · Lenis · Three.js

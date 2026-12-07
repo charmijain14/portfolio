@@ -34,7 +34,7 @@ for (const f of readdirSync(join(dist, "img"))) {
   html = html.replaceAll(`img/${f}`, uri);
 }
 html = html.replace('href="./favicon.svg"', `href="data:image/svg+xml;base64,${readFileSync(join(dist, "favicon.svg")).toString("base64")}"`);
-html = html.replace(/\s*<meta property="og:image[^>]*>/g, "").replace(/\s*<!-- After the first deploy[^>]*-->/, "");
+html = html.replace(/\s*<meta property="og:image[^>]*>/g, "");
 
 mkdirSync(outDir, { recursive: true });
 const out = join(outDir, "charmi-jain-portfolio-v3.html");
