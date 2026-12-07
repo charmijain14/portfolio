@@ -1,0 +1,29 @@
+# ── What goes to GitHub: only the v3 site's code + the Pages workflow + README ──
+
+# installs and builds (GitHub Actions rebuilds dist/ itself)
+node_modules/
+dist/
+cdp-profile/
+
+# older versions and sketches: kept on this computer only
+site/
+prototype/
+
+# review material and the single-file share copy
+stills/
+share/
+
+# working notes (local only)
+PLAN.md
+REDESIGN-PLAN.md
+HANDOFF.md
+TEST-REPORT.md
+SKILLS-AND-LIBRARIES.md
+site-v3/PALETTES.md
+site-v3/README.md
+
+# local editor / Claude Code config
+.claude/
+.vscode/
+.DS_Store
+Thumbs.db

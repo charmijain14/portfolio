@@ -1,0 +1,224 @@
+/* ══ WORK v2: the lead board (Hot / Warm / Cold) ══════════════════ */
+@property --a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --r { syntax: "<length>"; inherits: true; initial-value: 0px; }
+
+.leads { --tc: rgb(255 77 26); --heat: 1; }
+.lg--hot { --gc: #FF5A1F; --gc2: #FFC24B; }
+.lg--warm { --gc: #FFB020; --gc2: #FFE08A; }
+.lg--cold { --gc: #8FDBFF; --gc2: #E6F7FF; }
+
+/* temperature atmosphere: a sticky layer behind the board (glow + WebGL particles) */
+.heat-layer { position: sticky; top: 0; height: 100vh; margin-bottom: -100vh; z-index: 0; pointer-events: none; overflow: hidden; }
+.heat-layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.heat-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(80% 55% at 78% -5%, color-mix(in srgb, var(--tc) 30%, transparent), transparent 70%),
+    radial-gradient(55% 45% at -5% 105%, color-mix(in srgb, var(--tc) 14%, transparent), transparent 70%);
+}
+.leads .work__inner { position: relative; z-index: 1; }
+.leads .work__title em { color: var(--tc); transition: color .2s; }
+.leads .work__sub { max-width: 34ch; }
+
+.leads__layout { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: start; margin-top: 18px; }
+
+/* ── thermometer rail ── */
+.thermo { position: sticky; top: 13vh; height: 74vh; min-height: 420px; display: flex; flex-direction: column; gap: 16px; }
+.thermo__read { margin: 0; font-family: var(--f-mono); color: var(--tc); line-height: 1; }
+.thermo__num { font-size: 46px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: -.04em; }
+.thermo__read sup { font-size: 22px; vertical-align: top; margin-left: 2px; }
+.thermo__read small { display: block; margin-top: 8px; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--dark-muted); }
+.thermo__body { position: relative; flex: 1; display: flex; gap: 12px; min-height: 0; }
+.thermo__svg { height: 100%; width: auto; flex: none; overflow: visible; }
+.thermo__glass { fill: rgb(255 255 255 / .05); }
+.thermo__merc { fill: var(--tc); }
+.thermo__edge { fill: none; stroke: rgb(237 237 242 / .32); stroke-width: 1.4; }
+.thermo__tick { stroke: rgb(237 237 242 / .28); stroke-width: 1.2; }
+.thermo__stops { list-style: none; margin: 0; padding: 0; position: relative; flex: 1; }
+.thermo__stops li { position: absolute; left: 0; transform: translateY(-50%); }
+.thermo__stops li:nth-child(1) { top: 14.5%; }
+.thermo__stops li:nth-child(2) { top: 44%; }
+.thermo__stops li:nth-child(3) { top: 73.6%; }
+.thermo__stops a {
+  display: flex; flex-direction: column; gap: 1px; text-decoration: none; color: var(--dark-muted);
+  font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; transition: color .3s, translate .45s var(--ease-out);
+}
+.thermo__stops b { font-family: var(--f-display); font-size: 18px; font-weight: 700; letter-spacing: -.01em; transition: color .3s; }
+.thermo__stops a:hover { color: var(--dark-text); }
+.thermo__stops a.is-on { color: var(--dark-text); translate: 6px 0; }
+.thermo__stops a.is-on b { color: var(--tc); }
+
+/* ── group heads ── */
+.board { display: flex; flex-direction: column; gap: clamp(120px, 20vh, 220px); padding-bottom: 20px; min-width: 0; }
+.lg__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32ch); align-items: end; gap: 12px 40px; margin-bottom: 40px; }
+.lg__deg { grid-column: 1 / -1; margin: 0; font-family: var(--f-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--dark-muted); }
+.lg__deg span { color: var(--gc); }
+.lg__title { margin: 0; font-size: clamp(64px, 9.6vw, 164px); line-height: .84; letter-spacing: -.045em; font-weight: 800; font-variation-settings: "wdth" 76, "opsz" 96; }
+.lg__title em { font-weight: 400; font-size: .5em; letter-spacing: -.01em; color: var(--dark-text); }
+/* the word fills from the bottom like mercury as the group scrolls in */
+.lg__word {
+  --f: 100%;
+  /* no text-stroke: it shows contour overlaps on this variable font. The unfilled part is a ghost tint. */
+  color: transparent;
+  background: linear-gradient(to top, var(--gc), var(--gc2) var(--f), rgb(237 237 242 / .1) var(--f));
+  -webkit-background-clip: text; background-clip: text;
+  padding-right: .04em;
+}
+.lg__line { margin: 0; color: var(--dark-muted); font-size: 17px; line-height: 1.45; }
+
+/* shared tags */
+.lead-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--f-mono); font-size: 11px; letter-spacing: .03em; padding: 5px 9px; border-radius: 999px; border: 1px solid var(--dark-line); color: var(--dark-muted); white-space: nowrap; }
+.tag--temp { display: inline-flex; align-items: center; gap: 6px; color: var(--gc); border-color: color-mix(in srgb, var(--gc) 45%, transparent); }
+.tag--temp i { width: 7px; height: 7px; border-radius: 50%; background: var(--gc); }
+.lg--hot .tag--temp i { animation: ember 1.6s ease-in-out infinite; }
+@keyframes ember { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--gc) 25%, transparent); } }
+.arr { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: translate .45s var(--ease-out); flex: none; }
+
+/* ── HOT: lead cards ── */
+.hot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.hot-card {
+  position: relative; display: block; padding: 0; border: 0; background: none; color: inherit; font: inherit;
+  text-align: left; cursor: pointer; border-radius: 26px; perspective: 1100px;
+}
+.hot-card--feature { grid-column: 1 / -1; }
+.hot-card__in {
+  position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 24px; overflow: hidden;
+  background: linear-gradient(160deg, #22150f 0%, #15100f 55%, #110f12 100%);
+  border: 1px solid rgb(255 110 50 / .16); will-change: transform;
+}
+.hot-card--feature .hot-card__in { flex-direction: row; align-items: center; }
+.hot-card__media { display: block; overflow: hidden; background: #0b0a0c; }
+.hot-card--feature .hot-card__media { flex: 1.2; align-self: stretch; display: grid; place-items: center; }
+.hot-card__media img { width: 100%; height: auto; display: block; transition: scale .9s var(--ease-out); }
+.hot-card:hover .hot-card__media img { scale: 1.04; }
+.hot-card__body { display: flex; flex-direction: column; gap: 10px; padding: 22px 24px 26px; }
+.hot-card--feature .hot-card__body { flex: 1; padding: clamp(26px, 3.4vw, 52px); }
+.hot-card__brand { margin-top: 6px; font-size: clamp(30px, 3vw, 48px); font-weight: 800; letter-spacing: -.03em; line-height: .95; font-variation-settings: "wdth" 84, "opsz" 96; }
+.hot-card--feature .hot-card__brand { font-size: clamp(42px, 4.6vw, 80px); }
+.hot-card__work { color: var(--dark-muted); font-size: 17px; line-height: 1.4; }
+.hot-card__cta { margin-top: 8px; display: inline-flex; gap: 10px; align-items: center; color: var(--gc2); font-weight: 600; }
+.hot-card:hover .arr, .hot-card:focus-visible .arr { translate: 6px 0; }
+.hot-card__glare {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .45s;
+  background: radial-gradient(460px circle at var(--gx, 50%) var(--gy, 0%), rgb(255 190 120 / .17), transparent 62%);
+}
+.hot-card:hover .hot-card__glare { opacity: 1; }
+/* the ember ring: a conic flame that orbits the card border */
+.hot-card__ring {
+  position: absolute; inset: -2px; z-index: 2; pointer-events: none; border-radius: 26px; padding: 2px;
+  background: conic-gradient(from var(--a), transparent 0deg 200deg, #FF3B0F 255deg, #FFC24B 300deg, transparent 345deg);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: ring 5.5s linear infinite; opacity: .5; transition: opacity .4s;
+}
+.hot-card:nth-child(2) .hot-card__ring { animation-delay: -1.8s; }
+.hot-card:nth-child(3) .hot-card__ring { animation-delay: -3.6s; }
+.hot-card:hover .hot-card__ring, .hot-card:focus-visible .hot-card__ring { opacity: 1; }
+@keyframes ring { to { --a: 360deg; } }
+
+/* hot-card signatures (one-off hovers for two projects) */
+.hot-card__media { position: relative; }
+/* Death in the Backwaters: the cover blinks, a nod to the film's eye motif */
+.sig-blink { position: absolute; inset: 0; pointer-events: none; }
+.sig-blink::before, .sig-blink::after { content: ""; position: absolute; left: 0; right: 0; height: 50%; background: #05090a; transform: scaleY(0); }
+.sig-blink::before { top: 0; transform-origin: top; }
+.sig-blink::after { bottom: 0; transform-origin: bottom; }
+.sig--blink:hover .sig-blink::before, .sig--blink:hover .sig-blink::after,
+.sig--blink:focus-visible .sig-blink::before, .sig--blink:focus-visible .sig-blink::after { animation: blink .62s cubic-bezier(.6, 0, .3, 1) .15s 1; }
+@keyframes blink { 0%, 100% { transform: scaleY(0); } 45%, 55% { transform: scaleY(1); } }
+/* BeyondClean: three products step up a price ladder */
+.sig-ladder { display: flex; align-items: flex-end; gap: 6px; margin-top: 4px; height: 58px; max-width: 100%; }
+.sig-ladder i {
+  font-style: normal; font-family: var(--f-mono); font-size: 10.5px; padding: 5px 8px; border-radius: 8px; white-space: nowrap;
+  color: var(--gc2); border: 1px solid color-mix(in srgb, var(--gc) 40%, transparent); background: rgb(255 120 60 / .06);
+  transition: translate .5s var(--ease-out);
+}
+.sig-ladder i:nth-child(2) { transition-delay: .06s; }
+.sig-ladder i:nth-child(3) { transition-delay: .12s; }
+.sig--ladder:hover .sig-ladder i:nth-child(2), .sig--ladder:focus-visible .sig-ladder i:nth-child(2) { translate: 0 -12px; }
+.sig--ladder:hover .sig-ladder i:nth-child(3), .sig--ladder:focus-visible .sig-ladder i:nth-child(3) { translate: 0 -24px; }
+
+/* ── WARM: a fanned hand of team cards ── */
+.fan { position: relative; height: clamp(540px, 64vh, 640px); }
+.warm-card {
+  --w: clamp(250px, 22vw, 320px);
+  position: absolute; left: 50%; top: 24px; width: var(--w); margin-left: calc(var(--w) / -2);
+  padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer;
+  transform-origin: 50% 100%;
+}
+.warm-card__in {
+  display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; will-change: transform;
+  background: linear-gradient(170deg, #241b10, #17130f); border: 1px solid rgb(255 176 32 / .22);
+  box-shadow: 0 34px 60px -30px rgb(0 0 0 / .85);
+}
+.warm-card__media img { width: 100%; height: auto; display: block; }
+.warm-card__body { display: flex; flex-direction: column; gap: 8px; padding: 16px 16px 18px; }
+.warm-card__brand { margin-top: 4px; font-size: 26px; font-weight: 800; letter-spacing: -.025em; line-height: 1; font-variation-settings: "wdth" 86, "opsz" 72; }
+.warm-card__work { font-size: 14.5px; color: var(--dark-muted); line-height: 1.35; }
+.team { display: flex; align-items: center; margin-top: 6px; }
+.team i { width: 26px; height: 26px; margin-left: -8px; border-radius: 50%; background: #3b3127; border: 2px solid #1d1711; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 800; color: var(--ink); }
+.team i:first-child { margin-left: 0; }
+.team i.me { background: var(--gc); position: relative; z-index: 1; }
+.team em { margin-left: 10px; font-family: var(--f-mono); font-style: normal; font-size: 11px; color: var(--dark-muted); }
+.warm-card:focus-visible { z-index: 40 !important; }
+
+/* ── COLD: frosted rows that thaw under the cursor ── */
+.cold-list { border-top: 1px solid rgb(143 219 255 / .22); }
+.cold-row { overflow: hidden; transition: --r .7s var(--ease-out); }
+.cold-row:hover, .cold-row:focus-visible { --r: 220px; }
+.cold-row > :not(.frost) { position: relative; z-index: 1; }
+.cold-row .row__brand { color: #d6eefb; }
+.cold-row .row__no, .cold-list .row.is-active .row__no { color: var(--gc); }
+.cold-row.is-active .row__arrow { color: var(--gc); }
+.frost {
+  position: absolute; inset: 0; z-index: 0; pointer-events: none; color: #cdeeff;
+  background: linear-gradient(90deg, rgb(143 219 255 / .08), rgb(143 219 255 / .02) 45%, rgb(143 219 255 / .08));
+  -webkit-mask-image: radial-gradient(circle at var(--mx, -400px) var(--my, 50%), transparent var(--r), #000 calc(var(--r) + 70px));
+  mask-image: radial-gradient(circle at var(--mx, -400px) var(--my, 50%), transparent var(--r), #000 calc(var(--r) + 70px));
+}
+.frost svg { width: 100%; height: 100%; display: block; opacity: .5; }
+.frost path { fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.cold-list.is-hovering .row:not(.is-active) > :not(.frost) { opacity: .3; }
+
+/* the brief overlay picks up the lead temperature: see .brief__panel --tc in site.css */
+
+/* ── mobile ── */
+@media (max-width: 860px) {
+  .leads__layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .thermo {
+    top: 76px; z-index: 5; height: auto;  /* sits under the LinkedIn/Gmail pair that stays pinned at the top */ min-height: 0; flex-direction: row; align-items: center; gap: 14px;
+    padding: 8px 10px 8px 14px; border-radius: 999px; background: rgb(14 14 18 / .94); border: 1px solid var(--dark-line);
+  }
+  .thermo__read { display: flex; align-items: baseline; gap: 2px; flex: none; min-width: 44px; }
+  .thermo__num { font-size: 22px; }
+  .thermo__read sup { font-size: 12px; }
+  .thermo__read small, .thermo__svg { display: none; }
+  .thermo__body { flex: 1; }
+  .thermo__stops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; align-items: center; }  /* three equal, centred slots */
+  .thermo__stops li { position: static; transform: none; display: flex; justify-content: center; }
+  .thermo__stops a { width: 100%; flex-direction: row; justify-content: center; align-items: center; gap: 5px; padding: 7px 6px; border-radius: 999px; }
+  .thermo__stops a span { display: none; }
+  .thermo__stops b { font-size: 15px; }
+  .thermo__stops a.is-on { translate: 0 0; background: rgb(255 255 255 / .08); }
+  .board { gap: 110px; padding-top: 40px; }
+  .lg__head { grid-template-columns: minmax(0, 1fr); }
+  .hot-grid { grid-template-columns: minmax(0, 1fr); }  /* minmax: a wide child can never stretch the page */
+  .sig-ladder { flex-wrap: wrap; height: auto; align-items: flex-start; }
+  .sig-ladder i { translate: none !important; }
+  .hot-card--feature .hot-card__in { flex-direction: column; }
+  .hot-card--feature .hot-card__media { flex: none; }
+  .fan {
+    height: auto; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    margin: 0 calc(var(--gutter) * -1); padding: 14px var(--gutter) 30px; scrollbar-width: none;
+  }
+  .fan::-webkit-scrollbar { display: none; }
+  .frost svg { opacity: .22; }
+  .warm-card { position: relative; left: auto; top: auto; margin: 0; flex: 0 0 78%; width: auto; scroll-snap-align: center; rotate: calc((var(--i) - 1.5) * 1.2deg); }
+}
+
+/* tablet (600–860px): two cards per row instead of the phone's one */
+@media (min-width: 600px) and (max-width: 860px) {
+  .hot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .warm-card { flex: 0 0 46%; }
+}
