@@ -28,3 +28,10 @@ site-v3/README.md
 .vscode/
 .DS_Store
 Thumbs.db
+
+# resume source (has the phone number): local only
+Charmi_Jain_Resume.*
+*.aux
+*.log
+*.out
+*.synctex.gz
