@@ -13,7 +13,8 @@ prototype/
 stills/
 share/
 
-# working notes (local only)
+# working notes (local only; index in LOCAL-README.md)
+LOCAL-README.md
 PLAN.md
 REDESIGN-PLAN.md
 HANDOFF.md
