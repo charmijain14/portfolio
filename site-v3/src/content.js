@@ -30,12 +30,13 @@ export const person = {
 
 const b = (brief = "", insight = "", did = "", result = "", resultLabel = "Result") => ({ brief, insight, did, result, resultLabel });
 const deck = (id) => [{ label: "Open the deck", href: `https://heyzine.com/flip-book/${id}.html` }];
+const drive = (id) => [{ label: "Open the deck", href: `https://drive.google.com/file/d/${id}/view` }];
 
 // ⚠ temp values are a first guess (the PDF doesn't say which work was solo or team). Change freely.
 export const projects = [
   // ── HOT: individual, most important ──
   { id: "bamboo", temp: "hot", brand: "Bamboo India", work: "Google Ads campaign & performance analysis", disc: "Performance", year: 2025,
-    img: "img/bamboo-india.webp", w: 1400, h: 595, links: deck("b5d535af15"), brief: b("Run and analyse a Google Ads campaign for Bamboo India's bamboo water bottle, an eco-friendly alternative to plastic.",
+    img: "img/bamboo-india.webp", w: 1400, h: 595, links: drive("1A87Lhx2de9D9SNLDrBZz_j6mRnGyf8yu"), brief: b("Run and analyse a Google Ads campaign for Bamboo India's bamboo water bottle, an eco-friendly alternative to plastic.",
       "The bamboo message clicked: engagement was high and cheap. But reach skewed to young men on mobile, and performance dropped off from 3 March.",
       "Ran the campaign and broke the results down by device, age, gender and day. Then set next steps: mobile-first landing pages, new creatives for women and the 35+ group, and a look into the early-March drop.",
       "10.92% CTR: 6.51K clicks from 36.7K impressions at a \u20b90.22 average CPC, on \u20b91.45K total spend.", "Outcome") },
@@ -47,7 +48,7 @@ export const projects = [
       "Hiranandani Communities: a corporate real-estate site covering residential, retail, commercial, healthcare, hospitality and education, plus projects, the founder's story and sales contacts. Glow Up: a skincare store with seven products, sale pricing, a cart and checkout flow, and testimonials.",
       "", "Result") },
   { id: "backwaters", temp: "hot", sig: "blink", brand: "Death in the Backwaters", work: "IMC launch plan for a Kerala folk-horror thriller", disc: "Strategy", year: 2026,
-    img: "img/backwaters.webp", w: 1400, h: 788, links: [],
+    img: "img/backwaters.webp", w: 1400, h: 788, links: drive("1g5_mEGVJjhcNuiI2_wdL3GIa9xcAQceh"),
     brief: b("Position a Sriram Raghavan × Fahadh Faasil thriller as India's intelligent thriller export: global festival premieres first, the domestic release after.",
       "Mystery travels further than mass marketing. The campaign doesn't ask for attention, it provokes curiosity.",
       "A full 7 Ps and POPE media plan: cryptic 10-second dark posts for True Detective and Kantara fans, a \u201cDefunct Kerala Police\u201d case-file site and handle, leaked clues on Reddit, a Spotify binaural playlist, PVR/INOX \u201cHaunted Lobby\u201d kits and evidence-bag merch.",
@@ -98,7 +99,7 @@ export const projects = [
       "Scored six segments and picked two (10,000 cart abandoners, 20,000 dormant customers). Push, WhatsApp and SMS sequences timed to mealtimes, with a \u20b93L reserve released on Day 10 to the best CPA.",
       "5,750 extra orders, \u20b923.7L order value, ROAS 2.4\u00d7 or better, CPA \u2264 \u20b9175.", "Projected") },
   { id: "gharflix", temp: "cold", brand: "GHARFLIX", work: "OTT advertising: a family-first streaming platform", disc: "Strategy", year: 2026,
-    img: "img/gharflix.webp", w: 1400, h: 788, links: [],
+    img: "img/gharflix.webp", w: 1400, h: 788, links: drive("1aZ9PWDLym7_EPtNJnUeSPT4ZU7lAX5PV"),
     brief: b("Launch a Hindi-first OTT platform for multi-generational Indian households.",
       "Shared viewing shouldn't need a suitability check. Win as the easiest family choice, not the biggest catalogue.",
       "A \u201cSafe for Family Time\u201d front door, licensed favourites plus two proposed originals, household profiles, mood and occasion playlists, and a checked comparison with Netflix, ZEE5, JioHotstar and SonyLIV.",

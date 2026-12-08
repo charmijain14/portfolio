@@ -19,6 +19,7 @@ PLAN.md
 REDESIGN-PLAN.md
 HANDOFF.md
 TEST-REPORT.md
+PDF-PLAN.md
 SKILLS-AND-LIBRARIES.md
 site-v3/PALETTES.md
 site-v3/README.md
@@ -35,3 +36,8 @@ Charmi_Jain_Resume.*
 *.log
 *.out
 *.synctex.gz
+
+# PDF portfolio: phone number + generated output stay local
+site-v3/pdf/private.json
+site-v3/pdf/out/
+*.pdf
